@@ -9,6 +9,7 @@
     "check": "node ../_tools/check.mjs ."
   },
   "dependencies": {
+    "@svg-maps/south-korea": "^2.0.0",
     "hono": "^4.10.2",
     "lucide-react": "^0.545.0",
     "react": "^19.1.0",

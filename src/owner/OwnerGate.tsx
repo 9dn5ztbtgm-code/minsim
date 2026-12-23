@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, isDemo } from "../lib/api";
 import { live, type OwnerData } from "../lib/data";
-import { clearOwnerToken, ownerToken, setOwnerToken } from "./ownerApi";
+import { clearOwnerToken, ownerApi, ownerToken, setOwnerToken } from "./ownerApi";
 
 type Owner = { data: OwnerData; leave: () => void };
 const Ctx = createContext<Owner | null>(null);
@@ -28,7 +28,7 @@ export function OwnerGate({ title, sample, children }: { title: string; sample?:
     if (!ownerToken()) return setState({ kind: "ask" });
     setState({ kind: "checking" });
     try {
-      await live.settings();
+      await ownerApi('/api/admin/summary');
       putMode("live");
       setState({ kind: "in", data: live });
     } catch (e) {
